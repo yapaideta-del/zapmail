@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ZapMail — Free Temporary Email for the Whole World | No Sign-Up, No Payment</title>
+    <meta name="description" content="ZapMail is a 100% free temporary email service for the whole world. Get a disposable email address instantly — no sign-up, no key, no login, no payment, ever. Receive OTP codes and confirmation emails, keep your real inbox clean." />
+    <meta name="keywords" content="ZapMail, free temporary email, temp mail, disposable email, free email for OTP, temporary email address, no sign up email, throwaway email" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="ZapMail" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ZapMail" />
+    <meta property="og:title" content="ZapMail — Free Temporary Email for the Whole World" />
+    <meta property="og:description" content="100% free disposable email. No sign-up, no key, no payment — ever. Your inbox works the second the page opens." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="ZapMail — Free Temporary Email for the Whole World" />
+    <meta name="twitter:description" content="100% free disposable email. No sign-up, no key, no payment — ever." />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "ZapMail",
+      "alternateName": "ZapMail Free Temporary Email",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "description": "ZapMail is a free temporary email service for the whole world. It creates a working disposable email inbox instantly, with no sign-up, no key and no payment.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": "Instant disposable inbox, custom email name, automatic OTP code detection, auto-refresh inbox, no sign-up"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is ZapMail really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. ZapMail is 100% free for everyone in the world. There is no sign-up, no licence key, no login and no payment — the inbox works the moment the page opens." } },
+        { "@type": "Question", "name": "Do I need to create an account to use ZapMail?", "acceptedAnswer": { "@type": "Answer", "text": "No. ZapMail creates a temporary mailbox for you automatically when the page opens. You can copy the address, use it anywhere, and read incoming mail in the same page." } },
+        { "@type": "Question", "name": "Can I choose my own ZapMail email name?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Tap Custom Email, type the name you want, pick a domain, and ZapMail creates that address for you if it is available." } },
+        { "@type": "Question", "name": "Can ZapMail receive OTP and verification codes?", "acceptedAnswer": { "@type": "Answer", "text": "ZapMail receives ordinary email, including most OTP and sign-up confirmation messages, and highlights the code for one-tap copying. Some large services block disposable email domains, so no temporary email can promise to work on every site." } },
+        { "@type": "Question", "name": "Should I use ZapMail for banking or important accounts?", "acceptedAnswer": { "@type": "Answer", "text": "No. ZapMail is receive-only and temporary. Never use a disposable address for banking, password recovery, or anything you cannot afford to lose access to." } }
+      ]
+    }
+    </script>
+    <style>
+      :root {
+        --bg: #f4f8f5;
+        --surface: #ffffff;
+        --surface-2: #e9f3ec;
+        --ink: #0c1f16;
+        --ink-soft: #3f5a4c;
+        --line: #d3e2d8;
+        --brand: #0a7a4b;
+        --brand-deep: #075c39;
+        --brand-ink: #ffffff;
+        --bolt: #ffb800;
+        --bolt-ink: #231a00;
+        --danger: #b3261e;
+        --ok-bg: #e2f4e8;
+        --ad-bg: #eef1ee;
+        --ad-line: #b9c6bc;
+        --shadow: 0 10px 30px rgba(7, 60, 35, 0.10);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #07130d;
+          --surface: #0d2016;
+          --surface-2: #12291c;
+          --ink: #e9f5ee;
+          --ink-soft: #a7c4b2;
+          --line: #1e3a2a;
+          --brand: #17b06f;
+          --brand-deep: #0e8a54;
+          --brand-ink: #04150c;
+          --bolt: #ffb800;
+          --ok-bg: #0f2f1e;
+          --ad-bg: #0a1a11;
+          --ad-line: #274434;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.55;
+      }
+      a { color: var(--brand-deep); }
+      @media (prefers-color-scheme: dark) { a { color: #4ade8c; } }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+      /* ---------- nav ---------- */
+      header.site-nav {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner { display: flex; align-items: center; gap: 14px; padding: 10px 0; flex-wrap: wrap; }
+      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+      .brand-name { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+      .brand-name em { font-style: normal; color: var(--brand); }
+      .brand-tag { font-size: 11px; font-weight: 700; color: var(--bolt-ink); background: var(--bolt); border-radius: 999px; padding: 2px 8px; }
+      nav.main-nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 2px; }
+      nav.main-nav a {
+        color: var(--ink-soft); text-decoration: none; font-size: 14px; font-weight: 600;
+        padding: 7px 10px; border-radius: 8px;
+      }
+      nav.main-nav a:hover { background: var(--surface-2); color: var(--ink); }
+
+      /* ---------- ad slots ---------- */
+      .ad-slot {
+        border: 1.5px dashed var(--ad-line); background: var(--ad-bg);
+        border-radius: var(--radius); color: var(--ink-soft);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; padding: 14px; gap: 2px;
+      }
+      .ad-slot .ad-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; }
+      .ad-slot .ad-note { font-size: 13px; }
+      .ad-top { min-height: 100px; margin: 18px 0 0; }
+      .ad-mid { min-height: 110px; margin: 8px 0; }
+      .ad-side { min-height: 280px; position: sticky; top: 76px; }
+      .ad-foot { min-height: 100px; margin: 28px 0 0; }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 34px 0 6px; text-align: center; }
+      .hero h1 { font-size: clamp(30px, 6vw, 52px); line-height: 1.08; margin: 0 0 12px; letter-spacing: -1px; }
+      .hero h1 .hl { color: var(--brand); }
+      .hero p.lede { font-size: clamp(16px, 2.6vw, 20px); color: var(--ink-soft); max-width: 720px; margin: 0 auto 18px; }
+      .free-banner {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 8px; max-width: 760px;
+      }
+      .free-banner span {
+        background: var(--brand); color: #fff; font-weight: 800; font-size: 14px;
+        border-radius: 999px; padding: 7px 14px;
+      }
+      @media (prefers-color-scheme: dark) { .free-banner span { color: #04150c; } }
+      .free-banner span.bolt-chip { background: var(--bolt); color: var(--bolt-ink); }
+
+      /* ---------- inbox tool ---------- */
+      .tool {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+        box-shadow: var(--shadow); padding: 20px; margin: 22px 0 10px; text-align: left;
+      }
+      .tool h2 { margin: 0 0 4px; font-size: 20px; }
+      .tool .sub { color: var(--ink-soft); font-size: 14px; margin: 0 0 16px; }
+      .email-card {
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 16px; display: flex; flex-direction: column; gap: 12px;
+      }
+      .email-addr {
+        font-size: clamp(19px, 4.6vw, 28px); font-weight: 800; word-break: break-all;
+        cursor: pointer; letter-spacing: -0.3px;
+      }
+      .email-addr small { display: block; font-size: 12px; font-weight: 600; color: var(--ink-soft); letter-spacing: 0; }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+      button, .btn {
+        font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+        border-radius: 10px; border: 1px solid transparent; padding: 11px 18px;
+        background: var(--surface); color: var(--ink); border-color: var(--line);
+      }
+      button.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+      @media (prefers-color-scheme: dark) { button.primary { color: #04150c; } }
+      button.bolt-btn { background: var(--bolt); color: var(--bolt-ink); border-color: var(--bolt); }
+      button:active { transform: translateY(1px); }
+      button:disabled { opacity: 0.55; cursor: wait; }
+      .btn-grow { flex: 1 1 160px; }
+      .status-line { font-size: 13px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; }
+      .status-line .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--brand); margin-right: 5px; }
+      .status-line .dot.err { background: var(--danger); }
+
+      .custom-panel { display: none; margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 14px; }
+      .custom-panel.open { display: block; }
+      .custom-row { display: flex; flex-wrap: wrap; gap: 10px; }
+      .custom-row input, .custom-row select {
+        font: inherit; font-size: 16px; padding: 11px 12px; border-radius: 10px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .custom-row input { flex: 1 1 180px; }
+      .custom-row select { flex: 0 1 auto; max-width: 100%; }
+      .form-msg { font-size: 14px; margin-top: 8px; min-height: 20px; }
+      .form-msg.err { color: var(--danger); }
+      .form-msg.ok { color: var(--brand-deep); }
+      @media (prefers-color-scheme: dark) { .form-msg.ok { color: #4ade8c; } }
+
+      .otp-banner {
+        display: none; margin-top: 14px; background: var(--ok-bg); border: 1px solid var(--brand);
+        border-radius: var(--radius); padding: 14px 16px; align-items: center; gap: 12px; flex-wrap: wrap;
+      }
+      .otp-banner.show { display: flex; }
+      .otp-banner .otp-code { font-size: 30px; font-weight: 900; letter-spacing: 4px; }
+      .otp-banner .otp-from { font-size: 13px; color: var(--ink-soft); width: 100%; }
+
+      .inbox-head { display: flex; align-items: center; gap: 10px; margin: 22px 0 10px; }
+      .inbox-head h3 { margin: 0; font-size: 18px; }
+      .inbox-head .count { background: var(--brand); color: #fff; border-radius: 999px; font-size: 12px; font-weight: 800; padding: 2px 9px; }
+      @media (prefers-color-scheme: dark) { .inbox-head .count { color: #04150c; } }
+      .inbox-head button { margin-left: auto; padding: 8px 14px; font-size: 14px; }
+      .msg-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+      .msg-item {
+        border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px;
+        cursor: pointer; background: var(--surface);
+      }
+      .msg-item:hover { border-color: var(--brand); }
+      .msg-item.unread { border-left: 5px solid var(--bolt); }
+      .msg-item .m-top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--ink-soft); }
+      .msg-item .m-from { font-weight: 700; color: var(--ink); word-break: break-all; }
+      .msg-item .m-subj { font-weight: 700; margin-top: 2px; word-break: break-word; }
+      .msg-item .m-intro { font-size: 14px; color: var(--ink-soft); word-break: break-word; }
+      .inbox-empty {
+        border: 1.5px dashed var(--line); border-radius: var(--radius); padding: 26px 16px;
+        text-align: center; color: var(--ink-soft);
+      }
+      .reader { display: none; margin-top: 14px; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; background: var(--surface); }
+      .reader.open { display: block; }
+      .reader h4 { margin: 0 0 4px; font-size: 18px; word-break: break-word; }
+      .reader .r-meta { font-size: 13px; color: var(--ink-soft); margin-bottom: 12px; word-break: break-all; }
+      .reader .r-body { white-space: pre-wrap; word-break: break-word; font-size: 15px; max-height: 480px; overflow: auto; }
+      .reader .r-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+      .my-emails { margin-top: 18px; }
+      .my-emails h3 { font-size: 16px; margin: 0 0 8px; }
+      .my-emails ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+      .my-emails li {
+        display: flex; align-items: center; gap: 10px; border: 1px solid var(--line);
+        border-radius: 10px; padding: 9px 12px; font-size: 14px; flex-wrap: wrap;
+      }
+      .my-emails li .addr { font-weight: 700; word-break: break-all; flex: 1 1 auto; }
+      .my-emails li button { padding: 6px 12px; font-size: 13px; }
+      .my-emails li.active { border-color: var(--brand); background: var(--ok-bg); }
+
+      /* ---------- sections ---------- */
+      section.block { padding: 34px 0 6px; }
+      section.block h2 { font-size: clamp(24px, 4vw, 34px); margin: 0 0 10px; letter-spacing: -0.5px; }
+      section.block p.intro { color: var(--ink-soft); max-width: 760px; margin: 0 0 18px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+      .tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+      .tile h3 { margin: 0 0 6px; font-size: 17px; }
+      .tile p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+      .tile .ic { width: 34px; height: 34px; margin-bottom: 10px; }
+      ol.steps { padding-left: 20px; max-width: 760px; }
+      ol.steps li { margin-bottom: 8px; }
+      .two-col { display: grid; grid-template-columns: 1fr; gap: 20px; }
+      @media (min-width: 900px) { .two-col { grid-template-columns: minmax(0, 1fr) 300px; } }
+
+      table.cmp { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 14.5px; }
+      table.cmp th, table.cmp td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      table.cmp th { background: var(--surface-2); }
+      table.cmp tr:last-child td { border-bottom: none; }
+      .table-scroll { border-radius: var(--radius); }
+      @media (max-width: 640px) {
+        table.cmp, table.cmp tbody, table.cmp tr, table.cmp td { display: block; width: 100%; }
+        table.cmp thead { display: none; }
+        table.cmp tr { border-bottom: 3px solid var(--line); padding: 6px 0; }
+        table.cmp tr:last-child { border-bottom: none; }
+        table.cmp td { border-bottom: none; padding: 6px 12px; }
+        table.cmp td::before {
+          content: attr(data-label); display: block; font-weight: 800; font-size: 12px;
+          text-transform: uppercase; letter-spacing: 0.6px; color: var(--ink-soft); margin-bottom: 2px;
+        }
+      }
+      .warn {
+        background: var(--ok-bg); border: 1px solid var(--brand); border-radius: var(--radius);
+        padding: 14px 16px; font-size: 14.5px; margin: 14px 0;
+      }
+      .warn.red { background: transparent; border-color: var(--danger); }
+      .src { font-size: 12.5px; color: var(--ink-soft); }
+
+      details.faq { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; }
+      details.faq summary { font-weight: 700; cursor: pointer; font-size: 16px; }
+      details.faq p { color: var(--ink-soft); margin: 8px 0 2px; }
+
+      .policy { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+      .policy h3 { margin: 18px 0 6px; font-size: 17px; }
+      .policy h3:first-child { margin-top: 0; }
+      .policy p, .policy li { color: var(--ink-soft); font-size: 14.5px; }
+      .policy ul { padding-left: 20px; }
+
+      footer.site-foot { border-top: 1px solid var(--line); margin-top: 36px; padding: 26px 0 40px; color: var(--ink-soft); font-size: 14px; }
+      footer.site-foot nav { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 12px; }
+      footer.site-foot nav a { color: var(--ink-soft); text-decoration: none; font-weight: 600; }
+
+      .toast {
+        position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
+        background: var(--ink); color: var(--bg); padding: 11px 20px; border-radius: 999px;
+        font-weight: 700; font-size: 14.5px; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 99;
+        max-width: 92vw; text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .toast { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <header class="site-nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#top" aria-label="ZapMail home">
+          <svg width="38" height="38" viewBox="0 0 64 64" role="img" aria-label="ZapMail logo">
+            <rect x="2" y="2" width="60" height="60" rx="14" fill="#0a7a4b"/>
+            <path d="M10 22c0-3 2-5 5-5h34c3 0 5 2 5 5v20c0 3-2 5-5 5H15c-3 0-5-2-5-5V22z" fill="none" stroke="#fff" stroke-width="3.4"/>
+            <path d="M11 24l21 14 21-14" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M35 30l-7 12h5l-2 8 8-12h-5l3-8z" fill="#ffb800"/>
+          </svg>
+          <span class="brand-name">Zap<em>Mail</em></span>
+          <span class="brand-tag">100% FREE</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#inbox">Inbox</a>
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#domain">Free domain</a>
+          <a href="#faq">FAQ</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <a href="#privacy">Privacy Policy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap" id="top">
+      <!-- Ad slot: top banner. Google AdSense code goes here later. No publisher ID has been added yet. -->
+      <div class="ad-slot ad-top" aria-label="Advertisement placeholder">
+        <span class="ad-label">Advertisement</span>
+        <span class="ad-note">Ad slot — top banner (Google AdSense code will be placed here)</span>
+      </div>
+
+      <div class="hero">
+        <h1>ZapMail — Free Temporary Email<br /><span class="hl">for the Whole World</span></h1>
+        <p class="lede">Your disposable inbox is already working below — no sign-up, no licence key, no login, no form. Copy your address, use it anywhere, and read your mail right here.</p>
+        <div class="free-banner" aria-label="ZapMail is free">
+          <span class="bolt-chip">100% FREE</span>
+          <span>Free for the whole world</span>
+          <span>No payment — ever</span>
+          <span>No sign-up</span>
+          <span>No key · No login</span>
+        </div>
+      </div>
+
+      <section class="tool" id="inbox" aria-label="Your ZapMail inbox">
+        <h2>Your temporary inbox</h2>
+        <p class="sub">This address is live right now. Tap the address to copy it. New mail appears automatically every few seconds.</p>
+
+        <div class="email-card">
+          <div class="email-addr" id="emailAddr" title="Tap to copy">Creating your free address…
+            <small>Tap to copy</small>
+          </div>
+          <div class="btn-row">
+            <button class="primary btn-grow" id="copyEmailBtn" type="button">Copy Email</button>
+            <button class="bolt-btn btn-grow" id="newEmailBtn" type="button">New Email</button>
+            <button class="btn-grow" id="customToggleBtn" type="button">Custom Email</button>
+          </div>
+          <div class="custom-panel" id="customPanel">
+            <div class="custom-row">
+              <input id="customName" type="text" placeholder="your-name" autocomplete="off" spellcheck="false" aria-label="Your chosen email name" />
+              <select id="customDomain" aria-label="Email domain"></select>
+              <button class="primary" id="createCustomBtn" type="button">Create My Email</button>
+            </div>
+            <div class="form-msg" id="customMsg" role="status"></div>
+          </div>
+        </div>
+
+        <div class="status-line">
+          <span><span class="dot" id="statusDot"></span><span id="statusText">Connecting to the mail server…</span></span>
+          <span id="refreshText">Auto-refresh: on</span>
+          <span id="updatedText"></span>
+        </div>
+
+        <div class="otp-banner" id="otpBanner" role="alert">
+          <span>Your code:</span>
+          <span class="otp-code" id="otpCode"></span>
+          <button class="bolt-btn" id="copyOtpBtn" type="button">Copy OTP</button>
+          <span class="otp-from" id="otpFrom"></span>
+        </div>
+
+        <div class="inbox-head">
+          <h3>Inbox</h3>
+          <span class="count" id="msgCount">0</span>
+          <button id="refreshBtn" type="button">Refresh now</button>
+        </div>
+        <div class="inbox-empty" id="inboxEmpty">Waiting for email… Send a message to your ZapMail address and it will appear here within seconds.</div>
+        <ul class="msg-list" id="msgList"></ul>
+
+        <article class="reader" id="reader" aria-label="Message reader">
+          <h4 id="readerSubject"></h4>
+          <div class="r-meta" id="readerMeta"></div>
+          <div class="r-body" id="readerBody"></div>
+          <div class="r-actions">
+            <button id="readerCloseBtn" type="button">Close</button>
+            <button id="readerDeleteBtn" type="button">Delete message</button>
+          </div>
+        </article>
+
+        <div class="my-emails" id="myEmailsBox" hidden>
+          <h3>My emails (this visit)</h3>
+          <ul id="myEmailsList"></ul>
+        </div>
+      </section>
+
+      <section class="block" id="features">
+        <h2>Why people use ZapMail</h2>
+        <p class="intro">A temporary email protects your real inbox. Use ZapMail when a website asks for an email address you do not want to give your real one to.</p>
+        <div class="grid">
+          <div class="tile">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#ffb800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z" fill="#ffb800" stroke="none"/></svg>
+            <h3>Works instantly</h3>
+            <p>No registration and no waiting. Your address is created the moment this page opens, and the inbox is live right away.</p>
+          </div>
+          <div class="tile">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--brand)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <h3>Custom email name</h3>
+            <p>Pick your own name — like <strong>yourname</strong> — instead of a random address, whenever the name is still available.</p>
+          </div>
+          <div class="tile">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--brand)"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <h3>OTP codes, highlighted</h3>
+            <p>When a verification code arrives, ZapMail detects it and shows it in a big banner with a one-tap Copy OTP button.</p>
+          </div>
+          <div class="tile">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--brand)"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg>
+            <h3>Auto-refresh inbox</h3>
+            <p>The inbox checks for new mail every few seconds by itself, so you never have to reload the page while waiting for a code.</p>
+          </div>
+          <div class="tile">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--brand)"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg>
+            <h3>Free for the whole world</h3>
+            <p>ZapMail is free in every country. We take no payment, sell no keys, and show no paywall — the service is supported by advertising.</p>
+          </div>
+          <div class="tile">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--brand)"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            <h3>Keeps your real inbox clean</h3>
+            <p>Sign-ups, trials and one-time downloads stay here — spam and marketing mail never reach your personal email.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ad slot: in-content. Google AdSense code goes here later. -->
+      <div class="ad-slot ad-mid" aria-label="Advertisement placeholder">
+        <span class="ad-label">Advertisement</span>
+        <span class="ad-note">Ad slot — in-content (Google AdSense code will be placed here)</span>
+      </div>
+
+      <section class="block" id="how">
+        <h2>How ZapMail works</h2>
+        <ol class="steps">
+          <li><strong>Open this page.</strong> ZapMail creates a free temporary address for you automatically — nothing to install, nothing to sign up for.</li>
+          <li><strong>Copy your address</strong> and use it on the site or app that is asking for an email.</li>
+          <li><strong>Read the reply here.</strong> Confirmation emails and OTP codes arrive in the inbox above within seconds. Verification codes are highlighted for one-tap copying.</li>
+          <li><strong>Finished?</strong> Tap <strong>New Email</strong> for a fresh address, or simply close the page. Your session addresses are listed under “My emails (this visit)” while the page stays open.</li>
+        </ol>
+        <div class="warn">
+          <strong>Honest limits:</strong> ZapMail is receive-only — it cannot send email. Some large services (for example Google and Facebook) block disposable email domains, so a temporary address will not work on every site. Never use ZapMail for banking, password recovery, or any account you cannot afford to lose.
+        </div>
+      </section>
+
+      <section class="block" id="domain">
+        <h2>ZapMail’s short, professional web address — free</h2>
+        <p class="intro">ZapMail is short and professional by design, and its planned home address is <strong>zapmail.pp.ua</strong> — that name has <strong>not been claimed or activated yet</strong>; the steps below are how it gets claimed. A completely free, forever, own-choice <strong>.com</strong> does not exist in 2026 — every .com carries a registry + ICANN cost of roughly $10.40 a year, so nobody can give one away permanently. What genuinely works for $0, with no card, is a free name under a shared suffix. These are the verified options (researched 9 November 2026):</p>
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead>
+              <tr><th>Method</th><th>What ZapMail gets</th><th>Cost</th><th>Wait</th><th>Good to know</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Method"><strong>pp.ua</strong> via NIC.UA — recommended</td>
+                <td data-label="What ZapMail gets">zapmail.pp.ua, with full control of nameservers/DNS</td>
+                <td data-label="Cost">$0 — registration <em>and</em> renewal are free; activation by phone SMS or Telegram only, no card</td>
+                <td data-label="Wait">Instant, once activated</td>
+                <td data-label="Good to know">Renewal is free but manual, and only in the last 60 days before the yearly expiry; max 3 domains per phone number per 30 days; WHOIS details are always public — there is no privacy option</td>
+              </tr>
+              <tr>
+                <td data-label="Method"><strong>is-a.dev</strong></td>
+                <td data-label="What ZapMail gets">zapmail.is-a.dev, claimed through a GitHub pull request</td>
+                <td data-label="Cost">$0 — GitHub account only, no card</td>
+                <td data-label="Wait">Maintainer review; DNS live within minutes of the merge, propagation up to about a day</td>
+                <td data-label="Good to know">Personal / developer, non-commercial sites only, and the site must already be live and reasonably complete</td>
+              </tr>
+              <tr>
+                <td data-label="Method"><strong>eu.org</strong></td>
+                <td data-label="What ZapMail gets">zapmail.eu.org, which never expires and never needs renewal</td>
+                <td data-label="Cost">$0 — email only, no card</td>
+                <td data-label="Wait">Slow: manual approval takes days to weeks, and reports go up to about 3 months</td>
+                <td data-label="Good to know">You must supply at least 2 nameservers (for example from a free Cloudflare account) before applying; names directly under eu.org need at least 4 characters</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 style="margin:20px 0 8px;">How zapmail.pp.ua is claimed (pp.ua steps)</h3>
+        <ol class="steps">
+          <li>On <a href="https://nic.ua/en/domains/.pp.ua" rel="noopener" target="_blank">NIC.UA’s .pp.ua page</a>, check that the name <strong>zapmail</strong> is available (names are 3–63 characters).</li>
+          <li>Create a free NIC.UA account and order the name — the price shows <strong>0.00 ₴ for 1 year</strong>.</li>
+          <li>Activate it straight away: enter the SMS code at pp.ua, or activate through Telegram with the <strong>@ppuabot</strong> bot. Unverified registrations are deleted after 5 days.</li>
+          <li>In the NIC.UA panel, point the nameservers at the host (for example Cloudflare), then wait for DNS to propagate — minutes up to 24–48 hours.</li>
+          <li>Set two calendar reminders: renewal is free but manual, only in the 60 days before expiry, with a 28-day priority window after expiry.</li>
+        </ol>
+        <div class="warn">
+          <strong>Open question:</strong> NIC.UA offers SMS or Telegram activation, and the Telegram bot is its own stated fallback — but SMS delivery to a Pakistani (+92) number was not independently tested in the research. If the SMS does not arrive, use Telegram @ppuabot.
+        </div>
+        <div class="warn red">
+          <strong>Do not waste time on Freenom.</strong> The free .tk / .ml offer is dead: Freenom stopped free registrations in 2023 and is back in 2026 as a paid registrar only, selling .tk / .cf / .gq from about €8.22 a year. Any guide still promising a free Freenom domain is out of date.
+        </div>
+        <p>If ZapMail ever outgrows a free name, the honest floor for a real .com is about <strong>$10.44–$11.08 per year</strong> at at-cost registrars such as Cloudflare Registrar or Porkbun — roughly <strong>Rs 2,900–3,100 a year</strong> at Rs 277 = $1 (rate on 9 Nov 2026). Note: the .com wholesale price rose by $0.71 on 1 November 2026, so at-cost .com prices may sit about $0.70 higher than October figures.</p>
+        <p class="src">Sources: <a href="https://nic.ua/en/domains/.pp.ua" rel="noopener" target="_blank">NIC.UA — .pp.ua domains</a> · <a href="https://nic.eu.org/" rel="noopener" target="_blank">EU.org</a> · <a href="https://docs.is-a.dev/quickstart/" rel="noopener" target="_blank">is-a.dev quickstart</a> · <a href="https://lowendbox.com/blog/freenom-is-back-the-strange-rise-fall-and-return-of-the-internets-free-domain-empire/" rel="noopener" target="_blank">LowEndBox — Freenom’s return (Sep 2026)</a> · <a href="https://costgoat.com/compare/domains" rel="noopener" target="_blank">CostGoat — domain price comparison (Oct 2026)</a> · <a href="https://www.forexinvestors.com/exchange-rates/usd-to-pkr/" rel="noopener" target="_blank">ForexInvestors — USD to PKR, 9 Nov 2026</a></p>
+      </section>
+
+      <div class="two-col">
+        <div>
+          <section class="block" id="faq">
+            <h2>ZapMail FAQ</h2>
+            <details class="faq" open>
+              <summary>Is ZapMail really free?</summary>
+              <p>Yes — 100% free, for everyone in the world. There is no sign-up, no licence key, no login and no payment, and there never will be a charge to read your temporary inbox. The site is supported by advertising.</p>
+            </details>
+            <details class="faq">
+              <summary>Do I need an account or a key to use ZapMail?</summary>
+              <p>No. The page creates a working mailbox for you the moment it opens. Earlier ZapMail plans involving keys or paid versions are cancelled — this website is the free ZapMail, open to all.</p>
+            </details>
+            <details class="faq">
+              <summary>Can I choose my own email name?</summary>
+              <p>Yes. Tap <strong>Custom Email</strong>, type the name you want, choose a domain, and tap <strong>Create My Email</strong>. If the name is taken, the page tells you and you can try another.</p>
+            </details>
+            <details class="faq">
+              <summary>Does ZapMail work for OTP and verification codes?</summary>
+              <p>Usually, yes — incoming codes appear in the inbox within seconds and are highlighted with a Copy OTP button. But some large services block disposable domains, so no temporary email service can honestly promise to work on every site.</p>
+            </details>
+            <details class="faq">
+              <summary>How long does my address last?</summary>
+              <p>Your addresses for this visit are kept in the page while it stays open, under “My emails (this visit)”, and you can switch between them. ZapMail addresses are temporary by design — do not rely on one for anything long-term or important.</p>
+            </details>
+            <details class="faq">
+              <summary>Can ZapMail send email?</summary>
+              <p>No. ZapMail is receive-only, like most temporary email services.</p>
+            </details>
+            <details class="faq">
+              <summary>Is ZapMail safe for banking or password recovery?</summary>
+              <p>No. Never use a disposable address for banking, money apps, password recovery, or any account you cannot afford to lose access to. Anyone who knows a temporary address may be able to request things sent to it — treat it as public.</p>
+            </details>
+          </section>
+
+          <section class="block" id="about">
+            <h2>About ZapMail</h2>
+            <p>ZapMail is a free temporary email service built for everyone, everywhere. It gives you a working disposable inbox in the browser — instantly, with no account, no key and no payment — so you can sign up for things, receive confirmation emails and OTP codes, and keep spam away from your real inbox.</p>
+            <p>ZapMail started as an Android app and is now published free on the web for the whole world. Its planned short address is <strong>zapmail.pp.ua</strong> (not yet activated — see the free-domain section above for the claiming steps). The service is supported by advertising, which is what keeps it free for every visitor.</p>
+          </section>
+
+          <section class="block" id="contact">
+            <h2>Contact ZapMail</h2>
+            <p>Questions, feedback, abuse reports, or advertising enquiries — please open an issue in the GitHub repository:</p>
+            <p class="src">Please never send passwords, OTP codes, or banking details to us — ZapMail support will never ask for them.</p>
+          </section>
+        </div>
+
+        <aside>
+          <!-- Ad slot: sidebar. Google AdSense code goes here later. -->
+          <div class="ad-slot ad-side" aria-label="Advertisement placeholder">
+            <span class="ad-label">Advertisement</span>
+            <span class="ad-note">Ad slot — sidebar (Google AdSense code will be placed here)</span>
+          </div>
+        </aside>
+      </div>
+
+      <section class="block" id="privacy">
+        <h2>Privacy Policy</h2>
+        <div class="policy">
+          <h3>What ZapMail is</h3>
+          <p>ZapMail provides temporary, receive-only email addresses in your browser. There are no ZapMail user accounts: no registration, no login, and no password for this website. Your temporary mailbox is created for your visit through a public temporary-mail provider’s API, and the addresses you use during a visit are held in the page’s memory only — this website does not operate a database of its visitors’ emails or messages.</p>
+          <h3>Information we collect</h3>
+          <ul>
+            <li><strong>Your temporary mail:</strong> messages sent to your temporary address are delivered by the mail provider and displayed to you in this page. Treat temporary addresses as public — never use them for private or sensitive mail.</li>
+            <li><strong>Standard technical data:</strong> like almost every website, hosting and advertising partners may process basic technical information such as IP address, browser type and pages visited, in server and ad logs.</li>
+            <li><strong>We do not ask for</strong> your name, real email address, phone number, payment details, or identity documents. ZapMail is free and never charges visitors.</li>
+          </ul>
+          <h3>Cookies and advertising</h3>
+          <p>This site is supported by advertising. <strong>Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites.</strong> Google’s use of advertising cookies enables it and its partners to serve ads to users based on their visits to this site and/or other sites on the Internet.</p>
+          <p>Users may opt out of personalised advertising by visiting Google’s Ads Settings. Users can also opt out of some third-party vendors’ use of cookies for personalised advertising at aboutads.info. Cookies are small files stored by your browser; you can also block or delete them at any time in your browser settings, and the temporary inbox will still work.</p>
+          <p>Ad slots on this page are placeholders until ZapMail’s own Google AdSense account is approved and its real ad code is added. No advertising ID belonging to anyone else is used on this site.</p>
+          <h3>ads.txt</h3>
+          <p>An <strong>ads.txt placeholder file</strong> is included with this website. When ZapMail’s AdSense account is approved, the placeholder will be replaced with the real ads.txt line issued by Google for ZapMail’s own publisher account, and the file will be served from the root of this site’s domain so advertisers can verify authorised sellers.</p>
+          <h3>Children</h3>
+          <p>ZapMail is a general-purpose utility and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+          <h3>Changes and contact</h3>
+          <p>If this policy changes, the updated version will be published on this page. Questions about privacy can be sent through the <a href="#contact">Contact</a> section above.</p>
+          <p class="src">Last updated: 9 November 2026.</p>
+        </div>
+      </section>
+
+      <!-- Ad slot: footer banner. Google AdSense code goes here later. -->
+      <div class="ad-slot ad-foot" aria-label="Advertisement placeholder">
+        <span class="ad-label">Advertisement</span>
+        <span class="ad-note">Ad slot — footer banner (Google AdSense code will be placed here)</span>
+      </div>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <nav aria-label="Footer navigation">
+          <a href="#inbox">Inbox</a>
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#domain">Free domain</a>
+          <a href="#faq">FAQ</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <a href="#privacy">Privacy Policy</a>
+        </nav>
+        <p><strong>ZapMail</strong> — free temporary email for the whole world. 100% free: no sign-up, no key, no login, no payment, ever.</p>
+        <p>Temporary addresses are receive-only and disposable. Do not use them for banking, password recovery, or important accounts. Some services block disposable domains.</p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      (function () {
+        "use strict";
+        var API = "https://api.mail.tm";
+        var REFRESH_MS = 8000;
+
+        var els = {
+          addr: document.getElementById("emailAddr"),
+          copyEmail: document.getElementById("copyEmailBtn"),
+          newEmail: document.getElementById("newEmailBtn"),
+          customToggle: document.getElementById("customToggleBtn"),
+          customPanel: document.getElementById("customPanel"),
+          customName: document.getElementById("customName"),
+          customDomain: document.getElementById("customDomain"),
+          createCustom: document.getElementById("createCustomBtn"),
+          customMsg: document.getElementById("customMsg"),
+          statusDot: document.getElementById("statusDot"),
+          statusText: document.getElementById("statusText"),
+          refreshText: document.getElementById("refreshText"),
+          updatedText: document.getElementById("updatedText"),
+          otpBanner: document.getElementById("otpBanner"),
+          otpCode: document.getElementById("otpCode"),
+          otpFrom: document.getElementById("otpFrom"),
+          copyOtp: document.getElementById("copyOtpBtn"),
+          msgCount: document.getElementById("msgCount"),
+          msgList: document.getElementById("msgList"),
+          inboxEmpty: document.getElementById("inboxEmpty"),
+          refreshBtn: document.getElementById("refreshBtn"),
+          reader: document.getElementById("reader"),
+          readerSubject: document.getElementById("readerSubject"),
+          readerMeta: document.getElementById("readerMeta"),
+          readerBody: document.getElementById("readerBody"),
+          readerClose: document.getElementById("readerCloseBtn"),
+          readerDelete: document.getElementById("readerDeleteBtn"),
+          myBox: document.getElementById("myEmailsBox"),
+          myList: document.getElementById("myEmailsList"),
+          toast: document.getElementById("toast")
+        };
+
+        var state = {
+          domains: [],
+          current: null,      // {address, password, token}
+          myEmails: [],       // [{address, password, token}]
+          messages: [],
+          openId: null,
+          timer: null,
+          busy: false
+        };
+
+        var toastTimer = null;
+        function toast(msg) {
+          els.toast.textContent = msg;
+          els.toast.classList.add("show");
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { els.toast.classList.remove("show"); }, 2400);
+        }
+
+        function copyText(text, okMsg) {
+          function done() { toast(okMsg); }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); }
+            catch (e) { toast("Copy failed — long-press to copy manually"); }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, fallback);
+          } else { fallback(); }
+        }
+
+        function esc(s) {
+          return String(s == null ? "" : s)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        }
+
+        function api(path, opts) {
+          opts = opts || {};
+          var headers = { "Accept": "application/json" };
+          if (opts.body) headers["Content-Type"] = "application/json";
+          if (opts.token) headers["Authorization"] = "Bearer " + opts.token;
+          return fetch(API + path, {
+            method: opts.method || "GET",
+            headers: headers,
+            body: opts.body ? JSON.stringify(opts.body) : undefined
+          }).then(function (res) {
+            if (res.status === 204) return {};
+            return res.json().catch(function () { return {}; }).then(function (data) {
+              if (!res.ok) {
+                var err = new Error("API " + res.status);
+                err.status = res.status;
+                err.data = data;
+                throw err;
+              }
+              return data;
+            });
+          });
+        }
+
+        function randomPassword() {
+          var chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
+          var out = "";
+          var arr = new Uint32Array(16);
+          if (window.crypto && window.crypto.getRandomValues) {
+            window.crypto.getRandomValues(arr);
+            for (var i = 0; i < 16; i++) out += chars[arr[i] % chars.length];
+          } else {
+            for (var j = 0; j < 16; j++) out += chars[Math.floor(Math.random() * chars.length)];
+          }
+          return out + "9!";
+        }
+
+        var WORDS = ["swift", "bright", "happy", "lucky", "sunny", "clever", "rapid", "golden", "smart", "quick", "fresh", "brave", "calm", "eager", "jolly"];
+        var ANIMALS = ["tiger", "falcon", "panda", "eagle", "lion", "wolf", "zebra", "koala", "otter", "hawk"];
+        function randomLocal() {
+          var w = WORDS[Math.floor(Math.random() * WORDS.length)];
+          var a = ANIMALS[Math.floor(Math.random() * ANIMALS.length)];
+          var n = Math.floor(100 + Math.random() * 900);
+          return w + "." + a + n;
+        }
+
+        function setStatus(text, isErr) {
+          els.statusText.textContent = text;
+          els.statusDot.className = "dot" + (isErr ? " err" : "");
+        }
+
+        function setBusy(b) {
+          state.busy = b;
+          els.newEmail.disabled = b;
+          els.createCustom.disabled = b;
+          els.refreshBtn.disabled = b;
+        }
+
+        function renderAddress() {
+          if (state.current) {
+            els.addr.innerHTML = esc(state.current.address) + "<small>Tap to copy</small>";
+          }
+        }
+
+        function renderMyEmails() {
+          if (state.myEmails.length === 0) { els.myBox.hidden = true; return; }
+          els.myBox.hidden = false;
+          els.myList.innerHTML = state.myEmails.map(function (m) {
+            var active = state.current && m.address === state.current.address;
+            return "<li class=\"" + (active ? "active" : "") + "\">" +
+              "<span class=\"addr\">" + esc(m.address) + "</span>" +
+              (active ? "<span>Active</span>" :
+                "<button type=\"button\" data-use=\"" + esc(m.address) + "\">Use Again</button>") +
+              "</li>";
+          }).join("");
+        }
+
+        function saveSession(entry) {
+          var found = false;
+          state.myEmails.forEach(function (m) { if (m.address === entry.address) found = true; });
+          if (!found) state.myEmails.push(entry);
+          renderMyEmails();
+        }
+
+        function activate(entry) {
+          state.current = entry;
+          state.openId = null;
+          els.reader.classList.remove("open");
+          els.otpBanner.classList.remove("show");
+          renderAddress();
+          renderMyEmails();
+          setStatus("Live — inbox is working", false);
+          refreshInbox();
+          startAutoRefresh();
+        }
+
+        function createAccount(local, domain, isCustom) {
+          var address = (local + "@" + domain).toLowerCase();
+          var password = randomPassword();
+          setBusy(true);
+          setStatus("Creating " + address + " …", false);
+          return api("/accounts", { method: "POST", body: { address: address, password: password } })
+            .then(function () { return api("/token", { method: "POST", body: { address: address, password: password } }); })
+            .then(function (tok) {
+              setBusy(false);
+              var entry = { address: address, password: password, token: tok.token };
+              saveSession(entry);
+              activate(entry);
+              toast(isCustom ? "Your email is ready: " + address : "New email ready: " + address);
+              if (isCustom) {
+                els.customMsg.textContent = "Created — your inbox below is now using this address.";
+                els.customMsg.className = "form-msg ok";
+              }
+              return entry;
+            })
+            .catch(function (err) {
+              setBusy(false);
+              if (err.status === 422) {
+                if (isCustom) {
+                  els.customMsg.textContent = "That name is already taken — try a different name.";
+                  els.customMsg.className = "form-msg err";
+                } else {
+                  return createAccount(randomLocal(), domain, false);
+                }
+              } else {
+                setStatus("Could not reach the mail server — check your connection and tap New Email to retry.", true);
+                if (isCustom) {
+                  els.customMsg.textContent = "Server problem — please try again in a moment.";
+                  els.customMsg.className = "form-msg err";
+                }
+              }
+              return null;
+            });
+        }
+
+        function findOtp(text) {
+          if (!text) return null;
+          var m = text.match(/(?:code|otp|verification|verify|pin|passcode|one[- ]time)[^0-9]{0,24}?(\d{4,8})/i);
+          if (m) return m[1];
+          m = text.match(/\b(\d{6})\b/);
+          if (m) return m[1];
+          m = text.match(/\b(\d{4})\b/);
+          return m ? m[1] : null;
+        }
+
+        function scanOtp(messages) {
+          for (var i = 0; i < messages.length; i++) {
+            var msg = messages[i];
+            var code = findOtp((msg.subject || "") + " " + (msg.intro || ""));
+            if (code) {
+              els.otpCode.textContent = code;
+              var from = msg.from && (msg.from.name || msg.from.address) ? (msg.from.name || msg.from.address) : "unknown sender";
+              els.otpFrom.textContent = "From: " + from + (msg.subject ? " — " + msg.subject : "");
+              els.otpBanner.classList.add("show");
+              return;
+            }
+          }
+          els.otpBanner.classList.remove("show");
+        }
+
+        function fmtTime(iso) {
+          try {
+            var d = new Date(iso);
+            return d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+          } catch (e) { return ""; }
+        }
+
+        function renderMessages() {
+          var msgs = state.messages;
+          els.msgCount.textContent = msgs.length;
+          els.inboxEmpty.style.display = msgs.length ? "none" : "block";
+          els.msgList.innerHTML = msgs.map(function (msg) {
+            var from = msg.from ? (msg.from.name || msg.from.address || "Unknown") : "Unknown";
+            return "<li class=\"msg-item" + (msg.seen ? "" : " unread") + "\" data-id=\"" + esc(msg.id) + "\" tabindex=\"0\" role=\"button\">" +
+              "<div class=\"m-top\"><span class=\"m-from\">" + esc(from) + "</span><span>" + esc(fmtTime(msg.createdAt)) + "</span></div>" +
+              "<div class=\"m-subj\">" + esc(msg.subject || "(no subject)") + "</div>" +
+              "<div class=\"m-intro\">" + esc(msg.intro || "") + "</div>" +
+              "</li>";
+          }).join("");
+          scanOtp(msgs);
+        }
+
+        function refreshInbox() {
+          if (!state.current || state.busy) return Promise.resolve();
+          return api("/messages?page=1", { token: state.current.token })
+            .then(function (data) {
+              state.messages = data["hydra:member"] || [];
+              renderMessages();
+              setStatus("Live — inbox is working", false);
+              els.updatedText.textContent = "Updated " + new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", second: "2-digit" });
+            })
+            .catch(function () {
+              setStatus("Connection hiccup — will retry automatically.", true);
+            });
+        }
+
+        function startAutoRefresh() {
+          if (state.timer) clearInterval(state.timer);
+          els.refreshText.textContent = "Auto-refresh: every " + (REFRESH_MS / 1000) + " seconds";
+          state.timer = setInterval(refreshInbox, REFRESH_MS);
+        }
+
+        function stripHtml(html) {
+          var doc = new DOMParser().parseFromString(html || "", "text/html");
+          return (doc.body && doc.body.textContent) || "";
+        }
+
+        function openMessage(id) {
+          if (!state.current) return;
+          state.openId = id;
+          els.reader.classList.add("open");
+          els.readerSubject.textContent = "Loading…";
+          els.readerMeta.textContent = "";
+          els.readerBody.textContent = "";
+          api("/messages/" + encodeURIComponent(id), { token: state.current.token })
+            .then(function (msg) {
+              var from = msg.from ? (msg.from.name ? msg.from.name + " <" + msg.from.address + ">" : msg.from.address) : "Unknown";
+              els.readerSubject.textContent = msg.subject || "(no subject)";
+              els.readerMeta.textContent = "From: " + from + " · " + fmtTime(msg.createdAt);
+              var body = (msg.text && msg.text.trim()) ? msg.text : stripHtml((msg.html && msg.html[0]) || "");
+              els.readerBody.textContent = body || "(This message has no readable text body.)";
+              var code = findOtp((msg.subject || "") + " " + body);
+              if (code) {
+                els.otpCode.textContent = code;
+                els.otpFrom.textContent = "From: " + from + (msg.subject ? " — " + msg.subject : "");
+                els.otpBanner.classList.add("show");
+              }
+              if (!msg.seen) {
+                api("/messages/" + encodeURIComponent(id), { method: "PATCH", token: state.current.token, body: { seen: true } })
+                  .then(refreshInbox).catch(function () {});
+                state.messages.forEach(function (m) { if (m.id === id) m.seen = true; });
+                renderMessages();
+              }
+              els.reader.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            })
+            .catch(function () {
+              els.readerSubject.textContent = "Could not load this message — tap Refresh and try again.";
+            });
+        }
+
+        /* ---------- events ---------- */
+        els.addr.addEventListener("click", function () {
+          if (state.current) copyText(state.current.address, "Email copied: " + state.current.address);
+        });
+        els.copyEmail.addEventListener("click", function () {
+          if (state.current) copyText(state.current.address, "Email copied: " + state.current.address);
+          else toast("Your address is still being created…");
+        });
+        els.copyOtp.addEventListener("click", function () {
+          copyText(els.otpCode.textContent, "OTP copied: " + els.otpCode.textContent);
+        });
+        els.newEmail.addEventListener("click", function () {
+          if (!state.domains.length) { toast("Still connecting — try again in a second"); return; }
+          closeReader();
+          createAccount(randomLocal(), state.domains[0], false);
+        });
+        els.customToggle.addEventListener("click", function () {
+          els.customPanel.classList.toggle("open");
+          if (els.customPanel.classList.contains("open")) els.customName.focus();
+        });
+        els.createCustom.addEventListener("click", function () {
+          var name = (els.customName.value || "").trim().toLowerCase();
+          els.customMsg.textContent = "";
+          els.customMsg.className = "form-msg";
+          if (!/^[a-z0-9][a-z0-9._-]{1,38}[a-z0-9]$/.test(name) && !/^[a-z0-9]{3,40}$/.test(name)) {
+            els.customMsg.textContent = "Use 3–40 characters: letters, numbers, dots, dashes or underscores.";
+            els.customMsg.className = "form-msg err";
+            return;
+          }
+          var domain = els.customDomain.value || state.domains[0];
+          if (!domain) { els.customMsg.textContent = "No domain available yet — wait a second and retry."; els.customMsg.className = "form-msg err"; return; }
+          if (state.current && state.current.address === name + "@" + domain) {
+            els.customMsg.textContent = "That is already your current address.";
+            els.customMsg.className = "form-msg ok";
+            return;
+          }
+          var existing = null;
+          state.myEmails.forEach(function (m) { if (m.address === name + "@" + domain) existing = m; });
+          if (existing) { activate(existing); toast("Switched to " + existing.address); return; }
+          createAccount(name, domain, true);
+        });
+        els.refreshBtn.addEventListener("click", function () {
+          refreshInbox().then(function () { toast("Inbox refreshed"); });
+        });
+        function closeReader() {
+          state.openId = null;
+          els.reader.classList.remove("open");
+        }
+        els.readerClose.addEventListener("click", closeReader);
+        els.readerDelete.addEventListener("click", function () {
+          if (!state.current || !state.openId) return;
+          var id = state.openId;
+          api("/messages/" + encodeURIComponent(id), { method: "DELETE", token: state.current.token })
+            .then(function () { closeReader(); toast("Message deleted"); refreshInbox(); })
+            .catch(function () { toast("Delete failed — try again"); });
+        });
+        els.msgList.addEventListener("click", function (e) {
+          var li = e.target.closest(".msg-item");
+          if (li) openMessage(li.getAttribute("data-id"));
+        });
+        els.msgList.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            var li = e.target.closest(".msg-item");
+            if (li) openMessage(li.getAttribute("data-id"));
+          }
+        });
+        els.myList.addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-use]");
+          if (!btn) return;
+          var addr = btn.getAttribute("data-use");
+          state.myEmails.forEach(function (m) { if (m.address === addr) activate(m); });
+        });
+
+        /* ---------- boot: inbox works the moment the page opens ---------- */
+        setStatus("Connecting to the mail server…", false);
+        api("/domains")
+          .then(function (data) {
+            var members = data["hydra:member"] || [];
+            state.domains = members.filter(function (d) { return d.isActive && !d.isPrivate; })
+              .map(function (d) { return d.domain; });
+            if (!state.domains.length) throw new Error("no domains");
+            els.customDomain.innerHTML = state.domains.map(function (d) {
+              return "<option value=\"" + esc(d) + "\">@" + esc(d) + "</option>";
+            }).join("");
+            return createAccount(randomLocal(), state.domains[0], false);
+          })
+          .catch(function () {
+            setStatus("Could not reach the mail server. Check your connection, then reload this page — ZapMail is free and needs no key or login.", true);
+            els.addr.innerHTML = "Connection problem — please reload the page<small>Tap to copy</small>";
+          });
+      })();
+    </script>
+  </body>
+</html>
